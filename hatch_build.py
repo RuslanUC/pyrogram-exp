@@ -19,3 +19,8 @@ class CustomBuildHook(BuildHookInterface):
 
         print("Generating errors...")
         compile_errors(source_dir / "pyrogram" / "errors" / "exceptions")
+
+        build_data.setdefault("artifacts", []).extend([
+            "pyrogram/raw/**",
+            "pyrogram/errors/exceptions/**",
+        ])
